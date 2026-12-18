@@ -1,4 +1,14 @@
 <!DOCTYPE html>
+<!--
+  ============================================================
+   CLASSIFIED // EYES ONLY // INTERCEPTED TRANSMISSION
+  ------------------------------------------------------------
+   To whoever is reading the source (yes, you, Matthew):
+   one more message was intercepted. Decode it.
+
+   TWF0dGhldy4gV2Uga25ldyB5b3UnZCBjb21lIHNub29waW5nLiBZb3VyIGNvdmVyIGlzIGJsb3duLCBhZ2VudC4gTm93IGNsb3NlIHRoZSBzb3VyY2UgYW5kIHNvbHZlIHRoZSBwdXp6bGVzIGxpa2UgZXZlcnlvbmUgZWxzZS4gSFEgaXMgd2F0Y2hpbmcuIC1B
+  ============================================================
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -528,6 +538,7 @@ const PNAME=(()=>{try{const q=new URLSearchParams(location.search).get('p');if(q
 function web(type,o){if(!LOG_URL)return Promise.resolve(false);const body=JSON.stringify({type,pid:PID,name:PNAME,at:new Date().toISOString(),...o});
  return fetch(LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true}).then(()=>true,()=>false)}
 try{if(LOG_URL&&!sessionStorage.getItem('icOpen')){sessionStorage.setItem('icOpen','1');web('guess',{day:0,mode:DEMO?'demo':'daily',puzzle:'',caseFile:'',answer:'',guess:(document.referrer||'direct').slice(0,60),result:'opened',attempt:''})}}catch(e){}
+try{console.log('%c🕵️ INTERCEPT // HQ NOTICE','font:bold 16px monospace;color:#ffa684','\nOpening dev tools? Bold move, agent. There is a coded message waiting for you at the very top of the page source.')}catch(e){}
 let gdb=null,uid=null;
 (async()=>{try{const use=window.claude?.use;if(!use)return;gdb=await use('db');const u=await use('user');uid=gdb&&u?await u.id():null;if(gdb&&uid){const t=hist()[dayNum()];if(t)pushGlobal(t);else loadGlobal()}}catch(e){gdb=null}})();
 /* every guess is logged to the page's database for analysis; only the owner can read other players' logs */
