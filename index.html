@@ -151,9 +151,9 @@ canvas{display:block;width:100%;height:120px;margin:14px 0;border-radius:10px;ba
     </div>
     <canvas id="wave" aria-hidden="true"></canvas>
     <div class="voices">
-      <div class="voice"><small id="la">Clue 1</small><strong id="va">…</strong></div>
+      <div class="voice"><small id="la">Frequency 1</small><strong id="va">…</strong></div>
       <div class="mid" aria-hidden="true">?</div>
-      <div class="voice"><small id="lb">Clue 2</small><strong id="vb">…</strong></div>
+      <div class="voice"><small id="lb">Frequency 2</small><strong id="vb">…</strong></div>
     </div>
   </section>
 
@@ -297,13 +297,13 @@ details ul{padding-left:20px}
   <svg id="fxTop" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none"></svg>
 <p id="toast" role="status" aria-live="polite" hidden></p>
 <style>#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2d2445;color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;z-index:5;max-width:calc(100% - 32px);text-align:center}</style>
-  <p class="note"><span id="protoNote">Prototype: 25 test puzzles, a new one each day at midnight US Central. Practice mode doesn't affect your streak.</span></p>
+  <p class="note"><span id="protoNote">Prototype: 28 test puzzles, a new one each day at midnight US Central. Practice mode doesn't affect your streak.</span></p>
 </main>
 
 <script>
 {
 const DEMO=true; /* true on the shared test site: 3 demo puzzles instead of the daily one */
-const DEMO_SET=['Bakery','Observatory','Control tower'];
+const DEMO_SET=['Rail yard','Casino','Lookout'];
 const PUZ=[
  /* c = case file. w = words. A blank is [answer, [clue 1, clue 2], base word the clues point to (or 0), other accepted answers, close answers, difficulty 1 easy / 2 medium / 3 hard]. Plain words have no clues. Blanks are served easiest first. */
  {c:'Bakery',w:[['Tell'],['the'],['BAKER',['Oven','Apron'],0,[],['chef','cook'],1],['the'],['BREAD',['Winner','Crumbs'],0,[],['toast','cake','crust'],2],['is'],['COLD',['Stone','Hearted'],0,[],['hard','frozen','stale'],3],'.']},
@@ -315,7 +315,7 @@ const PUZ=[
  {c:'Front porch',w:[['Ring'],['the'],['DOOR',['Knock','Hinge'],0,[],['gate','window'],1],['BELL',['Kettle','Wedding'],0,[],['ring','chime'],2],['twice'],['and'],['leave'],['the'],['BOTTLE',['Message','Baby'],0,[],['jar','note','letter'],3],['outside'],'.']},
  {c:'Museum',w:[['Meet'],['me'],['in'],['PARIS',['Hilton','Plaster'],0,[],['france','london','hotel'],3],['beside'],['the'],['PAINTING',['Brush','Gallery'],0,['portrait','picture'],['art','canvas'],1],['at'],['NOON',['High','Lunchtime'],0,['midday'],['twelve','midnight'],2],'.']},
  {c:'Headquarters',w:[['The'],['BOSS',['Final','Mob'],0,[],['level','gang','manager'],3],['keeps'],['a'],['GOLDFISH',['Carnival','Orange'],0,[],['fish','clownfish'],2],['on'],['her'],['DESK',['Chair','Laptop'],0,[],['table','office'],1],'.']},
- {c:'Control tower',w:[['The'],['PILOT',['Cockpit','Wings'],0,['captain'],['plane','crew'],1],['says'],['the'],['EAGLE',['Bald','Golf score'],0,[],['birdie','hawk','par'],2],['has'],['LANDED',['Main','Disney'],'LAND',[],['street','world','park'],3],'.']},
+ {c:'Control tower',w:[['The'],['PILOT',['Cockpit','Wings'],0,['captain'],['plane','crew'],1],['says'],['the'],['EAGLE',['Bald','Golf score'],0,[],['birdie','hawk','par'],2],['has'],['LANDED',['Touched down','Hooked a fish'],'LAND',[],['flew','caught','arrived'],3],'.']},
  {c:'Reading room',w:[['Return'],['the'],['RED',['Cross','Carpet'],0,[],['blue','green','gold'],3],['BOOK',['Cook','Face'],0,[],['page','novel'],2],['before'],['the'],['CANDLE',['Wax','Wick'],0,[],['lamp','lantern','flame'],1],['goes'],['out'],'.']},
  {c:'Safari park',w:[['The'],['ELEPHANT',['Trunk','Tusks'],0,[],['rhino','mammoth','walrus'],1],['never'],['forgets'],['the'],['PASSWORD',['Login','Speakeasy'],0,[],['code','pin','secret'],2],['to'],['the'],['GATE',['Water','Golden'],0,[],['door','bridge','fence'],3],'.']},
  {c:'Diner',w:[['Put'],['the'],['RING',['Wedding','Key'],0,[],['band','chain'],2],['in'],['the'],['SANDWICH',['Bread','Deli'],0,[],['sub','hoagie','roll','burger'],1],['and'],['wait'],['for'],['the'],['WHISTLE',['Wolf','Blower'],0,[],['horn','howl','siren'],3],'.']},
@@ -330,7 +330,10 @@ const PUZ=[
  {c:'Downtown',w:[['Count'],['the'],['COINS',['Piggy bank','Change'],'COIN',[],['money','cash','pennies'],1],['twice'],['then'],['lock'],['the'],['VAULT',['Pole','Bank'],0,[],['safe','jump'],2],['and'],['FLIP',['Pancake','Side'],0,[],['turn','toss'],3],['the'],['sign'],'.']},
  {c:'Locker room',w:[['The'],['COACH',['Stage','Life'],0,[],['trainer','teacher','bus'],2],['wants'],['the'],['BALL',['Kick','Bounce'],0,[],['puck','goal'],1],['back'],['by'],['FRIDAY',['Black','Freaky'],0,[],['monday','weekend','sunday'],3],'.']},
  {c:'Market',w:[['The'],['DRAGON',['Komodo','Fly'],0,[],['lizard','dinosaur'],2],['sleeps'],['under'],['a'],['BASKET',['Case','Ball'],0,[],['box','crate','bag'],3],['of'],['ORANGES',['Juice','Peel'],'ORANGE',[],['lemons','apples','fruit'],1],'.']},
- {c:'Old estate',w:[['Meet'],['the'],['BUTLER',['Jeeves','Mansion'],0,[],['maid','servant'],1],['at'],['the'],['CASTLE',['Sand','Moat'],0,[],['palace','fort'],2],['when'],['the'],['BELL',['Kettle','Liberty'],0,[],['clock','chime'],3],['rings'],'.']}
+ {c:'Old estate',w:[['Meet'],['the'],['BUTLER',['Jeeves','Mansion'],0,[],['maid','servant'],1],['at'],['the'],['CASTLE',['Sand','Moat'],0,[],['palace','fort'],2],['when'],['the'],['BELL',['Kettle','Liberty'],0,[],['clock','chime'],3],['rings'],'.']},
+ {c:'Rail yard',w:[['Leave'],['the'],['PARCEL',['Pass the','Post'],0,['package'],['box','mail','letter'],3],['on'],['the'],['PLATFORM',['Shoes','Oil rig'],0,[],['station','track','stage'],2],['before'],['the'],['WHISTLE',['Wolf','Blower'],0,[],['horn','siren','howl'],1],'.']},
+ {c:'Casino',w:[['The'],['DEALER',['Arms','Antiques'],0,[],['banker','croupier','seller'],1],['folds'],['when'],['the'],['QUEEN',['Drag','Dairy'],0,[],['king','jack','race'],2],['shows'],['her'],['HAND',['Second','Farm'],0,[],['card','cards','deck','house'],3],'.']},
+ {c:'Lookout',w:[['Meet'],['me'],['under'],['the'],['CRESCENT',['Croissant','Wrench'],0,[],['half','sickle','spanner'],2],['MOON',['Honey','Walk'],0,[],['sun','sky','star'],1],['by'],['the'],['old'],['MILL',['Rumor','Saw'],0,[],['barn','factory','wood'],3],'.']},
 ];
 if(DEMO){const d=DEMO_SET.map(c=>PUZ.find(p=>p.c===c));PUZ.length=0;PUZ.push(...d)}
 const $=i=>document.getElementById(i);
@@ -359,7 +362,7 @@ function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j
 function isClose(guess,bl){const g=norm(guess);return (P()[bl.i][4]||[]).map(norm).some(o=>o===g||stem(o)===stem(g))}
 function match(guess,bl){if(isClose(guess,bl))return false;const g=norm(guess),t=P()[bl.i],ok=[t[0],t[2]||t[0],...(t[3]||[])].map(norm);return ok.some(o=>o===g||stem(o)===stem(g)||(o.length>=5&&lev(o,g)<=1))}
 
-function save(){if(S.mode==='demo')LS.set('intercept7:demo',S);if(S.mode==='daily')LS.set('intercept7:day:'+S.num,S)}
+function save(){if(S.mode==='demo')LS.set('intercept7:demo2',S);if(S.mode==='daily')LS.set('intercept7:day:'+S.num,S)}
 function say(t,c){const m=$('msg');m.textContent=t;m.className=c||''}
 
 function hintFor(bl){const a=ans(bl),n=bl.g.length;if(n===0)return 'Find the word that links both clues.';if(n===1)return `Miss. The word has ${a.length} letters.`;return `Miss. ${a.length} letters, starts with ${a[0]}.`}
@@ -612,7 +615,7 @@ if(!LS.get('intercept:seenTut'))openTut();
 function start(d){
  const n=dayNum(),pi=(n-1)%PUZ.length;
  const ok=x=>x&&x.v===7?x:null;
- S=DEMO?(ok(d&&d.S)||ok(LS.get('intercept7:demo'))||fresh('demo',0,0)):(ok(d&&d.S)||ok(LS.get('intercept7:day:'+n))||fresh('daily',pi,n));
+ S=DEMO?(ok(d&&d.S)||ok(LS.get('intercept7:demo2'))||fresh('demo',0,0)):(ok(d&&d.S)||ok(LS.get('intercept7:day:'+n))||fresh('daily',pi,n));
  clarity=S.phase==='done'&&S.decoded?1:S.b.filter(b=>b.st==='solved').length/S.b.length;
  render();loop();if(S.phase==='play')incoming();
  if(S.phase==='done'&&S.mode==='daily'){renderStats();$('stats').hidden=false;$('statsBtn').setAttribute('aria-expanded',true)}
