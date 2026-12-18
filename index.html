@@ -342,9 +342,9 @@ const PUZ=[
  {c:'Locker room',w:[['The'],['COACH',['Life _','_ class'],0,[],['first','style','teacher'],2],['wants'],['the'],['BALL',['Foot _','_ park'],0,[],['print','bath','game'],1],['back'],['by'],['FRIDAY',['Black _','Freaky _'],0,[],['monday','weekend','sunday'],3],'.']},
  {c:'Market',w:[['The'],['DRAGON',['_ fly','Komodo _'],0,[],['butter','fire','lizard'],2],['sleeps'],['in'],['a'],['BASKET',['_ case','_ ball'],0,[],['brief','foot','pencil'],3],['by'],['the'],['ORANGE',['_ juice','Agent _'],0,[],['apple','lemon','secret'],1],['tree'],'.']},
  {c:'Old estate',w:[['Meet'],['the'],['BUTLER',['Rhett _','Gerard _'],0,[],['maid','servant'],3],['at'],['the'],['CASTLE',['Sand _','Bouncy _'],0,[],['house','ball','palace'],1],['when'],['the'],['BELL',['Liberty _','Jingle _'],0,[],['statue','clock','chime'],2],['rings'],'.']},
- {c:'Rail yard',w:[['Leave'],['the'],['PACKAGE',['_ deal','Care _'],0,[],['box','mail','gift','parcel'],2],['on'],['the'],['PLATFORM',['Diving _','_ shoes'],0,[],['board','stage','track'],3],['before'],['the'],['WHISTLE',['Dog _','_ blower'],0,[],['horn','siren','leaf'],1],'.']},
- {c:'Casino',w:[['The'],['DEALER',['Arms _','_ ship'],0,[],['seller','broker','trader'],2],['folds'],['when'],['the'],['QUEEN',['Drag _','Dairy _'],0,[],['king','race'],1],['shows'],['her'],['HAND',['Second _','_ shake'],0,[],['palm','foot','card'],3],'.']},
- {c:'Lookout',w:[['Meet'],['me'],['under'],['the'],['BRIDGE',['Draw _','_ club'],0,[],['tunnel','road','book'],2],['when'],['the'],['MOON',['Honey _','_ walk'],0,[],['sun','star','space'],1],['is'],['FULL',['_ throttle','_ house'],0,[],['half','empty','open'],3],'.']},
+ {c:'Rail yard',w:[['Leave'],['the'],['PACKAGE',['Care _','Benefits _'],0,[],['box','mail','gift','parcel'],2],['on'],['the'],['PLATFORM',['Diving _','_ shoes'],0,[],['board','stage','track'],3],['before'],['the'],['WHISTLE',['Dog _','_ blower'],0,[],['horn','siren','leaf'],1],'.']},
+ {c:'Casino',w:[['The'],['DEALER',['Car _','Arms _'],0,[],['seller','broker','trader'],2],['folds'],['when'],['the'],['QUEEN',['Drag _','Dairy _'],0,[],['king','race'],1],['shows'],['her'],['HAND',['Second _','_ shake'],0,[],['palm','foot','down'],3],'.']},
+ {c:'Lookout',w:[['Meet'],['me'],['under'],['the'],['BRIDGE',['Golden Gate _','Draw _'],0,[],['tunnel','road','boat'],2],['when'],['the'],['MOON',['Harvest _','_ walk'],0,[],['sun','star','space'],1],['is'],['FULL',['_ throttle','_ house'],0,[],['half','empty','open'],3],'.']},
 ];
 if(DEMO){const d=DEMO_SET.map(c=>PUZ.find(p=>p.c===c));PUZ.length=0;PUZ.push(...d)}
 const $=i=>document.getElementById(i);
@@ -437,7 +437,7 @@ $('gf').addEventListener('submit',e=>{e.preventDefault();if(S.phase!=='play')ret
  if(bl.g.some(x=>norm(x)===norm(v))){say('Already tried that.','bad');return}
  $('g').value='';
  if(match(v,bl)){logGuess(bl,v,norm(v)===norm(ans(bl))||stem(norm(v))===stem(norm(root(bl)))?'correct':'alt',bl.g.length+1);bl.st='solved';bl.pts=3-bl.g.length;say(root(bl)===ans(bl)?`Locked on: ${ans(bl)}`:`Locked on: ${root(bl)}, decoded as ${ans(bl)}`,'good');lock();next()}
- else{logGuess(bl,v,isClose(v,bl)?'close':'wrong',bl.g.length+1);bl.g.push(v);if(bl.g.length>=3){bl.st='missed';say('Signal dropped. That word stays redacted.','bad');next()}else{if(isClose(v,bl)){say('Close signal: you’re on the right frequency.','near');burst=.6;tower('near')}else say(`“${v.toUpperCase()}” isn't it.`,'bad');save();render()}}
+ else{logGuess(bl,v,isClose(v,bl)?'close':'wrong',bl.g.length+1);bl.g.push(v);if(bl.g.length>=3){bl.st='missed';say('Signal dropped. That word stays redacted.','bad');next()}else{if(isClose(v,bl)){say('Close signal: you’re on the right frequency.','near');burst=.6;tower('near')}else say(`“${v.toUpperCase()}” isn't it. Does it fit both blanks?`,'bad');save();render()}}
 });
 
 $('ff').addEventListener('submit',e=>{e.preventDefault();
