@@ -315,7 +315,10 @@ details ul{padding-left:20px}
 
 <script>
 {
-const DEMO=true; /* true on the shared test site: 3 demo puzzles instead of the daily one */
+const SITE=true; /* true on the public test site */
+const SITE_LAUNCH='2026-12-19'; /* first daily puzzle on the test site (US Central date) */
+const CT_DATE=(()=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(new Date())}catch(e){return ''}})();
+const DEMO=SITE&&CT_DATE<SITE_LAUNCH; /* the test site shows 3 demo puzzles until daily play starts */
 const DEMO_SET=['Casino','Lookout','Rail yard'];
 const PUZ=[
  {c:'Bakery',w:[['Tell'],['the'],['BAKER',["_'s dozen",'_ Street'],0,[],['chef','cook'],1],['the'],['BREAD',['Short _','_ winner'],0,[],['cake','cookie','crust'],2],['is'],['COLD',['Stone _','_ hearted'],0,[],['hard','warm','ice'],3],'.']},
@@ -354,7 +357,7 @@ function places(seed){let h=seed*2654435761%4294967296;const a=h%PLACES.length;h
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 /* a new puzzle goes live at midnight US Central time, the same moment for everyone */
 const CT=()=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}).formatToParts(new Date()),g=t=>+p.find(x=>x.type===t).value;return{y:g('year'),m:g('month'),d:g('day'),h:g('hour'),mi:g('minute'),s:g('second')}};
-const dayNum=()=>{const c=CT();return Math.max(1,Math.round((Date.UTC(c.y,c.m-1,c.d)-Date.UTC(2026,11,18))/864e5)+1)};
+const dayNum=()=>{const c=CT();return Math.max(1,Math.round((Date.UTC(c.y,c.m-1,c.d)-Date.UTC(...(SITE?[2026,11,19]:[2026,11,18])))/864e5)+1)};
 const untilNext=()=>{const c=CT(),left=86400-(c.h*3600+c.mi*60+c.s),h=Math.floor(left/3600),m=Math.floor(left%3600/60);return h?`${h}h ${m}m`:`${m}m`};
 const toks=p=>p.slice(0,-1);
 const blanksOf=p=>toks(p).map((t,i)=>t.length>1?i:-1).filter(i=>i>=0);
@@ -383,7 +386,7 @@ function hintFor(bl){const a=ans(bl),n=bl.g.length;if(n===0)return 'Find the one
 
 function render(){
  const p=P(),bs=S.b;
- if(DEMO){const pn=$('protoNote');if(pn)pn.textContent='Test version: 3 demo puzzles, easiest first. Your guesses are saved anonymously so we can improve the clues.'}($('num')||{}).textContent=S.mode==='daily'?'#'+S.num:'Practice';if(DEMO){document.querySelector('header .sub').textContent=`Demo puzzle ${S.pi+1} of ${PUZ.length}`}
+ if(DEMO){const pn=$('protoNote');if(pn)pn.textContent='Test version: 3 demo puzzles, easiest first. Daily puzzles start at midnight US Central. Your guesses are saved anonymously so we can improve the clues.'}else if(SITE){const pn=$('protoNote');if(pn)pn.textContent='Test version: a new secret message every day at midnight US Central. Your guesses and scores are saved anonymously so we can improve the game.'}($('num')||{}).textContent=S.mode==='daily'?'#'+S.num:'Practice';if(DEMO){document.querySelector('header .sub').textContent=`Demo puzzle ${S.pi+1} of ${PUZ.length}`}
  const st=LS.get('intercept:stats')||{streak:0};($('streak')||{}).textContent=st.streak||0;
  $('pips').innerHTML=bs.map((b,k)=>`<span class="${b.st==='solved'?'s'+b.pts:b.st==='missed'?'m':k===S.cur&&S.phase==='play'?'c':''}"></span>`).join('');
  const bl=bs[S.cur];
@@ -426,6 +429,7 @@ function renderDone(){
  const PROPER=['PARIS','FRIDAY','LONDON','EGYPT','CHICAGO'];$('full').textContent='“'+toks(P()).map(t=>PROPER.includes(t[0])?t[0][0]+t[0].slice(1).toLowerCase():t[0].toLowerCase()).join(' ').replace(/^./,c=>c.toUpperCase())+P().at(-1)+'”';
  $('share').textContent=shareText();
  ($('next')||{}).textContent=untilNext();
+ if(SITE&&!DEMO){$('again').hidden=true}
  if(DEMO){const last=S.pi>=PUZ.length-1;document.querySelector('.next').innerHTML=last?'That’s all 3 demos. Thanks for testing! Tell us what you thought in the feedback box.':'More to go: demo '+(S.pi+2)+' of '+PUZ.length+' is ready.';$('again').hidden=last;$('again').textContent='Next demo ('+(S.pi+2)+' of '+PUZ.length+')'}
 }
 
@@ -619,7 +623,7 @@ setSky();setInterval(setSky,60000);
 addEventListener('keydown',e=>{if(!DEV()||e.target.tagName==='INPUT'||!e.shiftKey||e.key!=='N')return;const m=['evening','late','dawn'];skyTest=m[(m.indexOf(skyNow())+1)%3];setSky()});
 
 /* first-visit tutorial */
-function openTut(){$('tut').hidden=false;$('briefSheet').hidden=false;$('howSheet').hidden=true;$('briefDemo').hidden=!DEMO;$('briefGo').focus()}
+function openTut(){$('tut').hidden=false;$('briefSheet').hidden=false;$('howSheet').hidden=true;$('briefDemo').hidden=!(DEMO||SITE);$('briefDemo').textContent=DEMO?"We've intercepted three messages tonight. Start with the easiest.":'A new message is intercepted every night at midnight. Crack it before they switch channels.';$('briefGo').focus()}
 $('briefGo').addEventListener('click',()=>{$('briefSheet').hidden=true;$('howSheet').hidden=false;$('tutGo').focus()});
 function closeTut(){$('tut').hidden=true;LS.set('intercept:seenTut',1);if(S&&S.phase==='play')$('g').focus()}
 $('tutGo').addEventListener('click',closeTut);$('helpBtn').addEventListener('click',openTut);
