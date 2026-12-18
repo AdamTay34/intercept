@@ -315,7 +315,7 @@ details ul{padding-left:20px}
 <script>
 {
 const DEMO=true; /* true on the shared test site: 3 demo puzzles instead of the daily one */
-const DEMO_SET=['Rail yard','Casino','Lookout'];
+const DEMO_SET=['Casino','Lookout','Rail yard'];
 const PUZ=[
  {c:'Bakery',w:[['Tell'],['the'],['BAKER',["_'s dozen",'_ Street'],0,[],['chef','cook'],1],['the'],['BREAD',['Short _','_ winner'],0,[],['cake','cookie','crust'],2],['is'],['COLD',['Stone _','_ hearted'],0,[],['hard','warm','ice'],3],'.']},
  {c:'Railway',w:[['The'],['STATION',['Gas _','_ wagon'],0,[],['stop','pump','depot'],1],['CLOCK',['Alarm _','_ work'],0,[],['bell','watch','timer'],2],['stops'],['when'],['the'],['BIRD',['Early _','_ brain'],0,[],['worm','bee','crow'],3],['sings'],'.']},
@@ -375,7 +375,7 @@ function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j
 function isClose(guess,bl){const g=norm(guess);return (P()[bl.i][4]||[]).map(norm).some(o=>o===g||stem(o)===stem(g))}
 function match(guess,bl){if(isClose(guess,bl))return false;const g=norm(guess),t=P()[bl.i],ok=[t[0],t[2]||t[0],...(t[3]||[])].map(norm);return ok.some(o=>o===g||stem(o)===stem(g)||(o.length>=5&&lev(o,g)<=1))}
 
-function save(){if(S.mode==='demo')LS.set('intercept7:demo3',S);if(S.mode==='daily')LS.set('intercept7:day:'+S.num,S)}
+function save(){if(S.mode==='demo')LS.set('intercept7:demo4',S);if(S.mode==='daily')LS.set('intercept7:day:'+S.num,S)}
 function say(t,c){const m=$('msg');m.textContent=t;m.className=c||''}
 
 function hintFor(bl){const a=ans(bl),n=bl.g.length;if(n===0)return 'Find the one word that fills both blanks.';if(n===1)return `Miss. The word has ${a.length} letters.`;return `Miss. ${a.length} letters, starts with ${a[0]}.`}
@@ -630,7 +630,7 @@ if(!LS.get('intercept:seenTut'))openTut();
 function start(d){
  const n=dayNum(),pi=(n-1)%PUZ.length;
  const ok=x=>x&&x.v===7?x:null;
- S=DEMO?(ok(d&&d.S)||ok(LS.get('intercept7:demo3'))||fresh('demo',0,0)):(ok(d&&d.S)||ok(LS.get('intercept7:day:'+n))||fresh('daily',pi,n));
+ S=DEMO?(ok(d&&d.S)||ok(LS.get('intercept7:demo4'))||fresh('demo',0,0)):(ok(d&&d.S)||ok(LS.get('intercept7:day:'+n))||fresh('daily',pi,n));
  clarity=S.phase==='done'&&S.decoded?1:S.b.filter(b=>b.st==='solved').length/S.b.length;
  render();loop();if(S.phase==='play')incoming();
  if(S.phase==='done'&&S.mode==='daily'){renderStats();$('stats').hidden=false;$('statsBtn').setAttribute('aria-expanded',true)}
