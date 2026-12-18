@@ -527,6 +527,7 @@ const PID=(()=>{let p=LS.get('intercept:pid');if(!p||typeof p!=='string'){p=Math
 const PNAME=(()=>{try{const q=new URLSearchParams(location.search).get('p');if(q){const n=q.replace(/[^\w .-]/g,'').slice(0,24);LS.set('intercept:pname',n);return n}}catch(e){}return LS.get('intercept:pname')||''})();
 function web(type,o){if(!LOG_URL)return Promise.resolve(false);const body=JSON.stringify({type,pid:PID,name:PNAME,at:new Date().toISOString(),...o});
  return fetch(LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true}).then(()=>true,()=>false)}
+try{if(LOG_URL&&!sessionStorage.getItem('icOpen')){sessionStorage.setItem('icOpen','1');web('guess',{day:0,mode:DEMO?'demo':'daily',puzzle:'',caseFile:'',answer:'',guess:(document.referrer||'direct').slice(0,60),result:'opened',attempt:''})}}catch(e){}
 let gdb=null,uid=null;
 (async()=>{try{const use=window.claude?.use;if(!use)return;gdb=await use('db');const u=await use('user');uid=gdb&&u?await u.id():null;if(gdb&&uid){const t=hist()[dayNum()];if(t)pushGlobal(t);else loadGlobal()}}catch(e){gdb=null}})();
 /* every guess is logged to the page's database for analysis; only the owner can read other players' logs */
