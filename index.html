@@ -111,6 +111,8 @@ canvas{display:block;width:100%;height:120px;margin:14px 0;border-radius:10px;ba
 .sheet{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .sheet h2{font-size:30px;margin-bottom:10px}
 #briefSheet{padding:30px 28px 28px;max-width:460px}#briefSheet h2{margin-bottom:18px}.brief{color:var(--mut);font-size:17px;line-height:1.7;margin:0 0 26px}.brief p{margin:0 0 16px}.brief p:first-child{font-family:var(--type);color:var(--ink);font-size:19px}.brief p:last-child{margin-bottom:0}#briefDemo{color:var(--acc)}.stamp{display:inline-block;margin-left:2px;border:2px solid var(--acc);color:var(--acc);border-radius:6px;padding:2px 10px;font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.18em;transform:rotate(-3deg);margin-bottom:18px}.brief .cur{display:inline-block;width:.6em;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+#va,#vb{white-space:nowrap;display:inline-block}
+.gap{color:var(--acc);letter-spacing:.05em}
 .steps{padding:0;margin:0 0 18px;list-style:none;display:grid;gap:14px;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;color:var(--mut)}
 .steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--acc);color:#2a1a10;font-weight:600;display:grid;place-items:center}
@@ -135,8 +137,8 @@ canvas{display:block;width:100%;height:120px;margin:14px 0;border-radius:10px;ba
   <div class="sheet" id="howSheet" hidden>
     <h2 id="tutH">How to play</h2>
     <ol class="steps">
-      <li><div><b>Two clue words come in.</b><div class="ex"><span>Crown</span><span class="plus">+</span><span>Bee</span></div></div></li>
-      <li><div><b>Type the word that connects them.</b><div class="ex"><span class="ans">QUEEN</span></div></div></li>
+      <li><div><b>Two frequencies come in, each with a blank.</b><div class="ex"><span>Honey ___</span><span class="plus">+</span><span>___ walk</span></div></div></li>
+      <li><div><b>Type the one word that fills both.</b><div class="ex"><span class="ans">MOON</span></div></div></li>
       <li><div><b>Each answer fills a blank in today's secret message.</b> Miss, and you get the letter count, then the first letter.</div></li>
       <li><div><b>Decode the whole message.</b> Fewer guesses, higher score.</div></li>
     </ol>
@@ -169,7 +171,7 @@ canvas{display:block;width:100%;height:120px;margin:14px 0;border-radius:10px;ba
 #tries li{font-family:var(--type);font-size:18px;padding:4px 12px;border-radius:8px;background:var(--panel);border:1px solid var(--line);color:var(--mut);text-decoration:line-through;text-transform:uppercase}
 #tries li.near{text-decoration:none;color:#ffc38a;border-color:#ffc38a}
 </style>
-  <p id="hint">Find the word that links both clues.</p>
+  <p id="hint">Find the one word that fills both blanks.</p>
   <form id="gf" autocomplete="off">
     <input id="g" aria-label="Your guess" placeholder="Type the linking word" maxlength="20" enterkeyhint="send" autocapitalize="characters" autocorrect="off" spellcheck="false">
     <button class="primary" id="go">Guess</button>
@@ -331,9 +333,9 @@ const PUZ=[
  {c:'Locker room',w:[['The'],['COACH',['Stage','Life'],0,[],['trainer','teacher','bus'],2],['wants'],['the'],['BALL',['Kick','Bounce'],0,[],['puck','goal'],1],['back'],['by'],['FRIDAY',['Black','Freaky'],0,[],['monday','weekend','sunday'],3],'.']},
  {c:'Market',w:[['The'],['DRAGON',['Komodo','Fly'],0,[],['lizard','dinosaur'],2],['sleeps'],['under'],['a'],['BASKET',['Case','Ball'],0,[],['box','crate','bag'],3],['of'],['ORANGES',['Juice','Peel'],'ORANGE',[],['lemons','apples','fruit'],1],'.']},
  {c:'Old estate',w:[['Meet'],['the'],['BUTLER',['Jeeves','Mansion'],0,[],['maid','servant'],1],['at'],['the'],['CASTLE',['Sand','Moat'],0,[],['palace','fort'],2],['when'],['the'],['BELL',['Kettle','Liberty'],0,[],['clock','chime'],3],['rings'],'.']},
- {c:'Rail yard',w:[['Leave'],['the'],['PARCEL',['Pass the','Post'],0,['package'],['box','mail','letter'],3],['on'],['the'],['PLATFORM',['Shoes','Oil rig'],0,[],['station','track','stage'],2],['before'],['the'],['WHISTLE',['Wolf','Blower'],0,[],['horn','siren','howl'],1],'.']},
- {c:'Casino',w:[['The'],['DEALER',['Arms','Antiques'],0,[],['banker','croupier','seller'],1],['folds'],['when'],['the'],['QUEEN',['Drag','Dairy'],0,[],['king','jack','race'],2],['shows'],['her'],['HAND',['Second','Farm'],0,[],['card','cards','deck','house'],3],'.']},
- {c:'Lookout',w:[['Meet'],['me'],['under'],['the'],['CRESCENT',['Croissant','Wrench'],0,[],['half','sickle','spanner'],2],['MOON',['Honey','Walk'],0,[],['sun','sky','star'],1],['by'],['the'],['old'],['MILL',['Rumor','Saw'],0,[],['barn','factory','wood'],3],'.']},
+ {c:'Rail yard',w:[['Leave'],['the'],['PACKAGE',['_ deal','Care _'],0,[],['box','mail','gift','parcel'],2],['on'],['the'],['PLATFORM',['Diving _','_ shoes'],0,[],['board','stage','track'],3],['before'],['the'],['WHISTLE',['Dog _','_ blower'],0,[],['horn','siren','leaf'],1],'.']},
+ {c:'Casino',w:[['The'],['DEALER',['Arms _','_ ship'],0,[],['seller','broker','trader'],2],['folds'],['when'],['the'],['QUEEN',['Drag _','Dairy _'],0,[],['king','race'],1],['shows'],['her'],['HAND',['Second _','_ shake'],0,[],['palm','foot','card'],3],'.']},
+ {c:'Lookout',w:[['Meet'],['me'],['under'],['the'],['BRIDGE',['Draw _','_ club'],0,[],['tunnel','road','book'],2],['when'],['the'],['MOON',['Honey _','_ walk'],0,[],['sun','star','space'],1],['is'],['FULL',['_ throttle','_ house'],0,[],['half','empty','open'],3],'.']},
 ];
 if(DEMO){const d=DEMO_SET.map(c=>PUZ.find(p=>p.c===c));PUZ.length=0;PUZ.push(...d)}
 const $=i=>document.getElementById(i);
@@ -354,6 +356,8 @@ const P=()=>PUZ[S.pi].w;
 const CASE=()=>PUZ[S.pi].c;
 const ans=bl=>P()[bl.i][0];
 const clue=bl=>P()[bl.i][1];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const showClue=c=>c.includes('_')?esc(c).replace(/\s*_\s*/,m=>(m.startsWith(' ')?' ':'')+'<span class="gap">___</span>'+(m.endsWith(' ')?' ':'')):esc(c);
 const root=bl=>P()[bl.i][2]||ans(bl);
 
 const norm=s=>s.toLowerCase().replace(/[^a-z]/g,'');
@@ -362,10 +366,10 @@ function lev(a,b){const m=[];for(let i=0;i<=a.length;i++){m[i]=[i];for(let j=1;j
 function isClose(guess,bl){const g=norm(guess);return (P()[bl.i][4]||[]).map(norm).some(o=>o===g||stem(o)===stem(g))}
 function match(guess,bl){if(isClose(guess,bl))return false;const g=norm(guess),t=P()[bl.i],ok=[t[0],t[2]||t[0],...(t[3]||[])].map(norm);return ok.some(o=>o===g||stem(o)===stem(g)||(o.length>=5&&lev(o,g)<=1))}
 
-function save(){if(S.mode==='demo')LS.set('intercept7:demo2',S);if(S.mode==='daily')LS.set('intercept7:day:'+S.num,S)}
+function save(){if(S.mode==='demo')LS.set('intercept7:demo3',S);if(S.mode==='daily')LS.set('intercept7:day:'+S.num,S)}
 function say(t,c){const m=$('msg');m.textContent=t;m.className=c||''}
 
-function hintFor(bl){const a=ans(bl),n=bl.g.length;if(n===0)return 'Find the word that links both clues.';if(n===1)return `Miss. The word has ${a.length} letters.`;return `Miss. ${a.length} letters, starts with ${a[0]}.`}
+function hintFor(bl){const a=ans(bl),n=bl.g.length;if(n===0)return 'Find the one word that fills both blanks.';if(n===1)return `Miss. The word has ${a.length} letters.`;return `Miss. ${a.length} letters, starts with ${a[0]}.`}
 
 function render(){
  const p=P(),bs=S.b;
@@ -373,7 +377,7 @@ function render(){
  const st=LS.get('intercept:stats')||{streak:0};($('streak')||{}).textContent=st.streak||0;
  $('pips').innerHTML=bs.map((b,k)=>`<span class="${b.st==='solved'?'s'+b.pts:b.st==='missed'?'m':k===S.cur&&S.phase==='play'?'c':''}"></span>`).join('');
  const bl=bs[S.cur];
- if(S.phase==='play'&&bl){$('step').textContent=`${S.cur+1} of ${bs.length}`;$('va').textContent=clue(bl)[0];$('vb').textContent=clue(bl)[1];$('hint').textContent=hintFor(bl)}
+ if(S.phase==='play'&&bl){$('step').textContent=`${S.cur+1} of ${bs.length}`;[['va',0],['vb',1]].forEach(([id,k])=>{const el=$(id),c=clue(bl)[k];el.innerHTML=showClue(c);el.style.removeProperty('font-size');requestAnimationFrame(()=>{let f=parseFloat(getComputedStyle(el).fontSize),w=el.parentElement.clientWidth-40;while(el.scrollWidth>w&&f>12){f-=1;el.style.setProperty('font-size',f+'px','important')}})});$('hint').textContent=hintFor(bl)}
  else if(S.phase==='done'&&S.decoded===false){$('step').textContent='lost';$('va').textContent='…switch…';$('vb').textContent='…channels…'}
  else{$('step').textContent='complete';$('va').textContent='—';$('vb').textContent='—';$('hint').textContent=S.phase==='final'?'All intercepts in. Time for the final decode.':'Transmission over.'}
  $('gf').hidden=S.phase!=='play';
@@ -615,7 +619,7 @@ if(!LS.get('intercept:seenTut'))openTut();
 function start(d){
  const n=dayNum(),pi=(n-1)%PUZ.length;
  const ok=x=>x&&x.v===7?x:null;
- S=DEMO?(ok(d&&d.S)||ok(LS.get('intercept7:demo2'))||fresh('demo',0,0)):(ok(d&&d.S)||ok(LS.get('intercept7:day:'+n))||fresh('daily',pi,n));
+ S=DEMO?(ok(d&&d.S)||ok(LS.get('intercept7:demo3'))||fresh('demo',0,0)):(ok(d&&d.S)||ok(LS.get('intercept7:day:'+n))||fresh('daily',pi,n));
  clarity=S.phase==='done'&&S.decoded?1:S.b.filter(b=>b.st==='solved').length/S.b.length;
  render();loop();if(S.phase==='play')incoming();
  if(S.phase==='done'&&S.mode==='daily'){renderStats();$('stats').hidden=false;$('statsBtn').setAttribute('aria-expanded',true)}
