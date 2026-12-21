@@ -31,6 +31,20 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 [hidden]{display:none!important}
 .radio{box-shadow:0 8px 24px rgba(10,8,40,.25)!important}
 @media (max-width:520px){header{flex-wrap:nowrap!important;align-items:flex-start!important}header .tools{gap:6px!important}header h1{font-size:30px!important}.band{padding-block:12px}header h1{font-size:30px}header .sub{font-size:14px}.radio{padding:12px;border-radius:16px}canvas{height:56px!important;margin:8px 0!important}.voice{padding:8px}.voice strong{font-size:22px!important}.mid{font-size:22px}#hint{margin-top:10px;font-size:15px}#gf{margin-top:10px}#gf input{min-height:44px}.tape{padding:12px 14px 16px;margin-top:12px}#tape{font-size:20px!important;row-gap:10px}.icon{width:44px}}
+@media (max-width:520px){
+ header .subl{display:none}
+ .radio{background:rgba(40,35,88,.55)!important;border-color:rgba(163,155,214,.35)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:10px 12px!important}
+ canvas{height:30px!important;margin:4px 0 8px!important;background:transparent!important}
+ .voice{background:rgba(28,24,66,.6)!important;padding:8px 6px!important}
+ .voice small{font-size:12px}
+ #hint{margin-top:8px!important;font-size:14px!important;text-shadow:0 1px 6px rgba(20,16,50,.7)}
+ #gf{margin-top:8px!important}
+ .tape{background:rgba(40,35,88,.5)!important;border-width:1.5px!important;border-color:rgba(163,155,214,.6)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:8px 14px 12px!important;margin-top:14px!important;box-shadow:none!important}
+ #tape{font-size:18px!important;line-height:1.45!important;row-gap:4px!important;padding:6px 0 4px!important}
+ .tape h2,.tape .lbl{font-size:13px}
+ main details,main .note{opacity:.85}
+}
+@media (max-width:520px) and (max-height:760px){canvas{display:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -95,7 +109,7 @@ header .tools{margin-left:auto;display:flex;gap:8px}
 #snd .on,#snd[aria-pressed=true] .off{display:none}#snd[aria-pressed=true] .on{display:inline}
 </style>
 <header class="band">
-  <div><h1>Intercept</h1><p class="sub">Decode today's message · <span id="num">#1</span> · Streak <span id="streak">0</span></p></div>
+  <div><h1>Intercept</h1><p class="sub"><span class="subl">Decode today's message · </span><span id="num">#1</span> · Streak <span id="streak">0</span></p></div>
   <div class="tools"><button id="helpBtn" class="icon" aria-label="How to play"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9.2 9a3 3 0 1 1 4.3 2.7c-.9.4-1.5 1.2-1.5 2.1v.7"/><circle cx="12" cy="18.5" r="1.1" fill="currentColor" stroke="none"/></svg></button><button id="statsBtn" class="icon" aria-label="Your stats" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="6" width="4" height="15" rx="1"/><rect x="17" y="9" width="4" height="12" rx="1"/></svg></button><button id="snd" class="icon" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none"/><g class="on"><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></g><g class="off"><path d="M16 9l5 6M21 9l-5 6"/></g></svg></button></div>
 </header>
 
@@ -123,6 +137,7 @@ canvas{display:block;width:100%;height:120px;margin:14px 0;border-radius:10px;ba
 #briefSheet{padding:30px 28px 28px;max-width:460px}#briefSheet h2{margin-bottom:18px}.brief{color:var(--mut);font-size:17px;line-height:1.7;margin:0 0 26px}.brief p{margin:0 0 16px}.brief p:first-child{font-family:var(--type);color:var(--ink);font-size:19px}.brief p:last-child{margin-bottom:0}#briefDemo{color:var(--acc)}.stamp{display:inline-block;margin-left:2px;border:2px solid var(--acc);color:var(--acc);border-radius:6px;padding:2px 10px;font:600 13px/1.4 system-ui,sans-serif;letter-spacing:.18em;transform:rotate(-3deg);margin-bottom:18px}.brief .cur{display:inline-block;width:.6em;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 #va,#vb{white-space:nowrap;display:inline-block}
 .fclue{display:block;font-family:var(--type);font-size:20px;color:var(--ink);margin:6px 0 4px}.fclue .plus{color:var(--acc);margin:0 6px}.tried{color:var(--mut)}
+#copy{flex:1 1 100%;min-height:54px;font-size:18px}
 .gap{display:inline-block;width:1.4em;height:.95em;vertical-align:-.12em;border-radius:5px;background:color-mix(in srgb,var(--acc) 35%,transparent);border:2px solid var(--acc)}
 .steps{padding:0;margin:0 0 18px;list-style:none;display:grid;gap:14px;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;color:var(--mut)}
@@ -135,27 +150,38 @@ canvas{display:block;width:100%;height:120px;margin:14px 0;border-radius:10px;ba
 </style>
 <div id="tut" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="briefH">
   <div class="sheet" id="briefSheet">
+    <button class="tutX" id="tutX" aria-label="Close" hidden>×</button>
     <span class="stamp">TOP SECRET</span>
-    <h2 id="briefH">Your briefing</h2>
-    <div class="brief" id="brief">
-      <p>Agent, you're on the night shift.</p>
-      <p>Our tower just picked up a signal between two enemy operatives. They're talking in code: every key word is hidden behind two clue words.</p>
-      <p>Crack each word, rebuild their message, and get it to HQ before they switch channels.</p>
-      <p id="briefDemo" hidden>We've intercepted three messages tonight. Start with the easiest.</p>
+    <h2 id="briefH">Your mission</h2>
+    <p class="brief1">Enemy agents are sending a coded message. Each hidden word is split across two frequencies.</p>
+    <div class="demo" aria-label="Example: Honey moon plus moon walk gives MOON">
+      <span>Honey <i class="fill"><b>MOON</b></i></span><span class="plus">+</span><span><i class="fill"><b>MOON</b></i> walk</span>
     </div>
+    <ol class="steps2">
+      <li><b>Type the one word that fits both blanks.</b></li>
+      <li>3 guesses a word. A miss shows the length, then the first letter.</li>
+      <li>Crack all three to decode the message. Fewer guesses, higher score.</li>
+    </ol>
+    <p id="briefDemo" hidden></p>
+    <p class="wait" id="tutWait" hidden>Decrypting your briefing…</p>
     <button class="primary" id="briefGo">Accept mission</button>
   </div>
-  <div class="sheet" id="howSheet" hidden>
-    <h2 id="tutH">How to play</h2>
-    <ol class="steps">
-      <li><div><b>Two frequencies come in, each with a blank.</b><div class="ex"><span>Honey <i class="gap"></i></span><span class="plus">+</span><span><i class="gap"></i> walk</span></div></div></li>
-      <li><div><b>Type the one word that fills both.</b><div class="ex"><span class="ans">MOON</span></div></div></li>
-      <li><div><b>Each answer fills a blank in today's secret message.</b> Miss, and you get the letter count, then the first letter.</div></li>
-      <li><div><b>Decode the whole message.</b> Fewer guesses, higher score.</div></li>
-    </ol>
-    <button class="primary" id="tutGo">Start decoding</button>
-  </div>
 </div>
+<style>
+#briefSheet{position:relative}
+.tutX{position:absolute;top:10px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--well);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;animation:fadeIn .4s}
+.brief1{color:var(--ink);font-size:17px;line-height:1.55;margin:0 0 16px}
+.demo{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:nowrap;white-space:nowrap;background:var(--well);border-radius:14px;padding:16px 10px;margin:0 0 16px;font-family:var(--type);font-size:clamp(16px,5vw,22px);color:var(--ink)}
+.demo .plus{color:var(--acc)}
+.demo .fill{display:inline-block;min-width:2.9em;height:1.25em;vertical-align:-.2em;border-radius:6px;border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 30%,transparent);position:relative;overflow:hidden;font-style:normal}
+.demo .fill b{position:absolute;inset:0;display:grid;place-items:center;font-size:.8em;color:#2a1f10;background:var(--acc);animation:fillIn 4s ease-in-out infinite}
+@keyframes fillIn{0%,30%{opacity:0;transform:translateY(60%)}42%,85%{opacity:1;transform:none}100%{opacity:0}}
+.steps2{margin:0 0 18px;padding-left:22px;color:var(--mut);font-size:16px;line-height:1.55}.steps2 li{margin:0 0 8px}.steps2 b{color:var(--ink)}
+.wait{color:var(--acc);font-family:var(--type);text-align:center;margin:6px 0 0}
+#briefGo{width:100%}#briefGo.later{animation:fadeIn .5s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.demo .fill b{animation:none;opacity:1}}
+</style>
 <main class="band">
   <section class="radio" id="rx" aria-label="Receiver">
     <div class="dial">
@@ -215,7 +241,7 @@ canvas{display:block;width:100%;height:120px;margin:14px 0;border-radius:10px;ba
 #fins{display:grid;gap:10px;margin:12px 0}
 #fins label{display:grid;gap:4px;color:var(--mut);font-size:15px}
 #fins input{min-height:48px;font-size:18px;border-radius:10px;border:1px solid var(--line);background:var(--well);color:var(--ink);padding:0 14px;text-transform:uppercase}
-.case{font-family:var(--type);font-size:22px;color:var(--ink)}.case b{color:var(--acc);font-weight:400}
+.case{font-family:var(--type);font-size:clamp(16px,5vw,22px);color:var(--ink)}.case b{color:var(--acc);font-weight:400}
 .rank{font-family:Oswald,sans-serif;font-size:30px;margin:4px 0 0;color:var(--ink)}
 .score{font-family:Oswald,sans-serif;font-size:56px;line-height:1;color:var(--acc)}
 #fb{margin-top:16px;display:grid;gap:8px}#fb label{font-weight:600}
@@ -238,7 +264,7 @@ canvas{display:block;width:100%;height:120px;margin:14px 0;border-radius:10px;ba
     <p id="casedone"></p>
     <p id="full"></p>
     <pre id="share"></pre>
-    <div class="row"><button class="primary" id="copy">Copy result</button><button id="again">Practice another</button></div>
+    <div class="row"><button class="primary" id="copy">Share result</button><button id="again">Practice another</button></div>
     <p id="copied" aria-live="polite"></p>
     <p class="next">Next intercept in <b id="next">–</b></p>
     <form id="fb" autocomplete="off">
@@ -296,15 +322,11 @@ details ul{padding-left:20px}
   <details>
     <summary>How to play</summary>
     <ul>
-      <li>Each blank in the message is one intercept. Two voices each say a word; type the thing that connects them (car + fuel → station).</li>
-      <li>A close guess gets a close signal: you’re near, but it still uses a guess.</li>
-      <li>Hints count the letters of the word as it appears in the message (cracked = 7). Typing the base word (crack) also counts.</li>
-      <li>You get 3 guesses. A miss reveals the letter count, then the first letter.</li>
-      <li>You start every day on 100. Each extra guess costs 5.</li>
-      <li>With sound on, a soft crackle clears into a warm chord as you solve. Decode the whole message to hear the transmission confirmed.</li>
-      <li>Missed words stay redacted. At the final decode, HQ sends the case file (the message's theme) to help you recover them.</li>
-      <li>A missed word costs 20. If the final decode fails, you lose another 40.</li>
-      <li>Your score earns a rank: Recruit, Informant, Undercover, Codebreaker, Double Agent, Mole, and Ghost for a perfect 100.</li>
+      <li>Each blank in the message is one intercept. Two frequencies come in, each with a blank (Honey ▢ + ▢ walk). Type the one word that fills both (MOON).</li>
+      <li>You get 3 guesses. A miss reveals the letter count, then the first letter. A close guess gets a close signal but still uses a guess.</li>
+      <li>Missed words stay redacted. At the final decode you see their frequencies again and the case file (the message's theme) to help you recover them.</li>
+      <li>You start every day on 100. Each extra guess costs 5, a missed word 20, and a failed final decode another 40.</li>
+      <li>Your score earns a rank, from Recruit up to Ghost for a perfect 100.</li>
     </ul>
   </details>
   <svg id="fxTop" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none"></svg>
@@ -323,6 +345,13 @@ const DEMO_SET=['Casino','Lookout','Rail yard'];
 const PUZ=[
  {c:'Bakery',w:[['Tell'],['the'],['BAKER',["_'s dozen",'_ Street'],0,[],['chef','cook'],1],['the'],['BREAD',['Short _','_ winner'],0,[],['cake','cookie','crust'],2],['is'],['COLD',['Stone _','_ hearted'],0,[],['hard','warm','ice'],3],'.']},
  {c:'Railway',w:[['The'],['STATION',['Gas _','_ wagon'],0,[],['stop','pump','depot'],1],['CLOCK',['Alarm _','_ work'],0,[],['bell','watch','timer'],2],['stops'],['when'],['the'],['BIRD',['Early _','_ brain'],0,[],['worm','bee','crow'],3],['sings'],'.']},
+ {c:'Safe house',w:[['Leave'],['the'],['KEY',['Master _','_ hole'],0,[],['lock','door','card'],1],['inside'],['the'],['old'],['PIANO',['Grand _','_ man'],0,[],['guitar','organ','drum'],3],['near'],['the'],['WINDOW',['Bay _','_ shopping'],0,[],['door','view','glass'],2],'.']},
+ {c:'Air base',w:[['Tell'],['the'],['COACH',['Stage _','_ class'],0,[],['trainer','bus','teacher'],2],['the'],['EAGLE',['Bald _','_ eye'],0,[],['hawk','falcon','bird'],1],['lands'],['on'],['MONDAY',['Cyber _','Manic _'],0,[],['tuesday','friday','sunday'],3],'.']},
+ {c:'Ferry dock',w:[['Bring'],['the'],['CAKE',['Cup _','Pan _'],0,[],['pie','bread','cookie'],1],['to'],['the'],['ISLAND',['Long _','Treasure _'],0,[],['beach','ocean','coast'],3],['before'],['the'],['STORM',['Brain _','_ trooper'],0,[],['snow','thunder','cloud'],2],'.']},
+ {c:'Hangar',w:[['The'],['PILOT',['Auto _','_ light'],0,[],['driver','captain','plane'],1],['hid'],['a'],['DIAMOND',['_ ring','Baseball _'],0,[],['ruby','gem','emerald'],3],['inside'],['the'],['PUMPKIN',['_ patch','_ spice'],0,[],['squash','apple','cabbage'],2],'.']},
+ {c:'Clinic',w:[['Follow'],['the'],['DOCTOR',['_ Who','Witch _'],0,[],['nurse','dentist','surgeon'],1],['to'],['the'],['TRUCK',['Tow _','Food _'],0,[],['van','car','bus'],2],['behind'],['the'],['GARAGE',['_ band','_ sale'],0,[],['shed','yard','rock'],3],'.']},
+ {c:'Old town',w:[['Ask'],['the'],['BARBER',['_ shop','_ pole'],0,[],['stylist','hair','salon'],1],['where'],['the'],['RABBIT',['Peter _','_ hole'],0,[],['hare','mouse','bunny'],2],['hides'],['the'],['TICKET',['Golden _','_ booth'],0,[],['pass','card','coupon'],3],'.']},
+ {c:'Lakeside',w:[['Signal'],['the'],['BOAT',['Life _','Sail _'],0,[],['ship','yacht','canoe'],1],['when'],['the'],['DRAGON',['Snap _','_ fly'],0,[],['dinosaur','lizard','butter'],2],['reaches'],['the'],['TEMPLE',['_ Run','Shirley _'],0,[],['church','palace','home'],3],'.']},
  {c:'Countryside',w:[['PLANT',['House _','Power _'],0,[],['tree','boat','station'],1],['the'],['TREE',['Family _','_ house'],0,[],['plant','home','farm'],2],['where'],['the'],['RIVER',['_ bank','_ bed'],0,[],['sea','creek','stream'],3],['bends'],'.']},
  {c:'Opera house',w:[['The'],['QUEEN',['Prom _','_ bee'],0,[],['king','spelling'],2],['hums'],['when'],['the'],['STAGE',['_ fright','Back _'],0,[],['show','scene'],1],['LIGHT',['Lime _','_ year'],0,[],['green','lamp','day'],3],['goes'],['out'],'.']},
  {c:'Apartment',w:[['The'],['CAT',['_ nap','Copy _'],0,['kitten'],['dog','power'],1],['will'],['feed'],['the'],['FISH',['Sword _','_ bowl'],0,[],['soup','salad','gold'],2],['before'],['the'],['MOON',['Full _','_ walk'],0,[],['sun','star','space'],3],['rises'],'.']},
@@ -420,7 +449,7 @@ const clean=()=>S.b.every(b=>b.st==='solved');
 const RANKS=[[100,'Ghost'],[90,'Mole'],[80,'Double Agent'],[70,'Codebreaker'],[55,'Undercover'],[40,'Informant'],[1,'Recruit'],[0,'Cover Blown']];
 const rank=n=>RANKS.find(r=>n>=r[0])[1];
 function total(){let t=100;S.b.forEach(b=>{t-=b.st==='missed'?20:(3-b.pts)*5});if(S.decoded===false)t-=40;return Math.max(0,t)}
-function shareText(){const sq={3:'🟩',2:'🟨',1:'🟧',0:'⬛'};return `Intercept ${S.mode==='daily'?'#'+S.num:S.mode==='demo'?'demo '+(S.pi+1)+'/'+PUZ.length:'(practice)'}\n${S.b.map(b=>sq[b.pts]).join('')}  ${S.decoded?(clean()?'📨 CLEAN DECODE':'📨 DECODED'):'📵 SIGNAL LOST'}  ·  🕵️ ${rank(total())} · ${total()}/100${S.ufo||S.comet?'\n'+(S.ufo?'👽':'')+(S.comet?'☄️':'')+' sighted':''}`}
+function shareText(){const sq={3:'🟩',2:'🟨',1:'🟧',0:'⬛'};return `Intercept ${S.mode==='daily'?'#'+S.num:S.mode==='demo'?'demo '+(S.pi+1)+'/'+PUZ.length:'(practice)'}\n${S.b.map(b=>sq[b.pts]).join('')}  ${S.decoded?(clean()?'📨 CLEAN DECODE':'📨 DECODED'):'📵 SIGNAL LOST'}  ·  🕵️ ${rank(total())} · ${total()}/100${S.ufo||S.comet?'\n'+(S.ufo?'👽':'')+(S.comet?'☄️':'')+' sighted':''}${SITE?'\nadamtay34.github.io/intercept':''}`}
 function renderDone(){
  $('verdict').textContent=S.decoded?(clean()?'Clean decode':'Message decoded'):'Signal lost';
  $('pts').textContent=`${total()} / 100`;
@@ -457,7 +486,9 @@ $('fb').addEventListener('submit',async e=>{e.preventDefault();const t=$('fbt').
  try{const ref=gdb.doc('feedback/'+uid),snap=await ref.get(),cur=snap.exists&&Array.isArray(snap.data().notes)?snap.data().notes.slice(-19):[];
   await ref.set({notes:[...cur,{t,day:S.num||0,mode:S.mode,score:S.phase==='done'?total():null,at:Date.now()}]});$('fbt').value='';m.textContent='Thanks, HQ got it.'}
  catch(err){m.textContent="Couldn't send from here. Text your thoughts to whoever sent you the game."}finally{$('fbgo').disabled=false}});
-$('copy').addEventListener('click',async()=>{const t=shareText();try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied. Paste it anywhere.'}catch(e){$('copied').textContent='Copy blocked here. Select the result above to copy it.'}});
+$('copy').addEventListener('click',async()=>{const t=shareText();try{web('guess',{day:S.mode==='daily'?S.num:0,mode:S.mode,puzzle:S.pi+1,caseFile:PUZ[S.pi].c,answer:'',guess:String(total()),result:'shared',attempt:''})}catch(e){}
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t});$('copied').textContent='Shared.';return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied. Paste it anywhere.'}catch(e){$('copied').textContent='Copy blocked here. Select the result above to copy it.'}});
 $('again').addEventListener('click',()=>{const pi=(S.pi+1)%PUZ.length;if(DEMO&&S.pi>=PUZ.length-1)return;S=fresh(DEMO?'demo':'practice',pi,0);save();$('fins').innerHTML='';clarity=0;levels();say('');render();incoming();window.scrollTo({top:0,behavior:'smooth'})});
 
 /* sound: eerie drone + static that tunes in as you solve, radio chatter on a full decode */
@@ -623,13 +654,15 @@ setSky();setInterval(setSky,60000);
 addEventListener('keydown',e=>{if(!DEV()||e.target.tagName==='INPUT'||!e.shiftKey||e.key!=='N')return;const m=['evening','late','dawn'];skyTest=m[(m.indexOf(skyNow())+1)%3];setSky()});
 
 /* first-visit tutorial */
-function openTut(){$('tut').hidden=false;$('briefSheet').hidden=false;$('howSheet').hidden=true;$('briefDemo').hidden=!(DEMO||SITE);$('briefDemo').textContent=DEMO?"We've intercepted three messages tonight. Start with the easiest.":'A new message is intercepted every night at midnight. Crack it before they switch channels.';$('briefGo').focus()}
-$('briefGo').addEventListener('click',()=>{$('briefSheet').hidden=true;$('howSheet').hidden=false;$('tutGo').focus()});
-function closeTut(){$('tut').hidden=true;LS.set('intercept:seenTut',1);if(S&&S.phase==='play')$('g').focus()}
-$('tutGo').addEventListener('click',closeTut);$('helpBtn').addEventListener('click',openTut);
+let tutLocked=false;
+function openTut(first){$('tut').hidden=false;const bd=$('briefDemo');bd.hidden=!(DEMO||SITE);bd.textContent=DEMO?"We've intercepted three messages tonight. Start with the easiest.":'A new message is intercepted every night at midnight.';
+ if(first===true){tutLocked=true;$('briefGo').hidden=true;$('tutX').hidden=true;$('tutWait').hidden=false;setTimeout(()=>{tutLocked=false;$('tutWait').hidden=true;$('briefGo').hidden=false;$('briefGo').classList.add('later');$('tutX').hidden=false;$('briefGo').focus()},5000)}
+ else{tutLocked=false;$('briefGo').hidden=false;$('tutX').hidden=false;$('tutWait').hidden=true;$('briefGo').focus()}}
+function closeTut(){if(tutLocked)return;$('tut').hidden=true;LS.set('intercept:seenTut',1);if(S&&S.phase==='play')$('g').focus()}
+$('briefGo').addEventListener('click',closeTut);$('tutX').addEventListener('click',closeTut);$('helpBtn').addEventListener('click',()=>openTut(false));
 $('tut').addEventListener('click',e=>{if(e.target.id==='tut')closeTut()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tut').hidden)closeTut()});
-if(!LS.get('intercept:seenTut'))openTut();
+if(!LS.get('intercept:seenTut'))openTut(true);
 
 /* boot */
 function start(d){
